@@ -196,3 +196,43 @@ def test_ro_nested_immutability_and_hash_sensitivity() -> None:
 
     with pytest.raises(TypeError):
         ro1.reviewer_provenance["role"] = "tampered"  # type: ignore[index]
+
+
+def test_missing_data_policy_validation_round_trip_and_hash() -> None:
+    ro = RecommendationObject(
+        ro_id="RO-G01-008",
+        guideline_id=FrozenGuidelineId.G01,
+        guideline_version_year=2024,
+        source_span=_valid_span(),
+        original_text="Original text.",
+        normalized_statement="Normalized statement.",
+        required_facts=["egfr"],
+        missing_data_policy={"egfr": "INSUFFICIENT_CONTEXT"},
+    )
+    restored = RecommendationObject.model_validate_json(ro.model_dump_json())
+    assert restored == ro
+    assert restored.ro_version_id == ro.ro_version_id
+
+    with pytest.raises(ValidationError):
+        RecommendationObject(
+            ro_id="RO-G01-008",
+            guideline_id=FrozenGuidelineId.G01,
+            guideline_version_year=2024,
+            source_span=_valid_span(),
+            original_text="Original text.",
+            normalized_statement="Normalized statement.",
+            required_facts=["egfr"],
+            missing_data_policy={"egfr": "INVALID_REASON"},
+        )
+
+    with pytest.raises(ValidationError):
+        RecommendationObject(
+            ro_id="RO-G01-008",
+            guideline_id=FrozenGuidelineId.G01,
+            guideline_version_year=2024,
+            source_span=_valid_span(),
+            original_text="Original text.",
+            normalized_statement="Normalized statement.",
+            required_facts=["egfr"],
+            missing_data_policy={"hba1c": "MISSING_VALUE"},
+        )
