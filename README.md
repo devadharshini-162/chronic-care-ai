@@ -36,9 +36,64 @@ ChronicCare follows a **modular monolith** architecture:
 
 ## Setup Instructions
 
-> **Status**: Repository foundation (`S01-T01`). Backend, frontend, and database skeletons will be added in subsequent Sprint 1 tasks (`S01-T02` through `S01-T05`).
+### Prerequisites
+- **Python** 3.11+
+- **Node.js** 22+ & `npm`
+- **Docker** & **Docker Compose**
 
+### 1. Clone & Environment Configuration
 ```bash
 git clone <repository-url>
 cd chronic-care-AI
+cp .env.example .env
+```
+
+### 2. Start PostgreSQL (`pgvector`)
+```bash
+docker compose up -d postgres --wait
+```
+PostgreSQL listens on host port `5433` by default (configurable via `POSTGRES_PORT` in `.env`).
+
+### 3. Backend Setup & Database Migrations
+```bash
+cd backend
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+.venv/bin/alembic upgrade head
+.venv/bin/uvicorn app.main:app --reload --port 8000
+```
+- Health check: `http://127.0.0.1:8000/health`
+- Version info: `http://127.0.0.1:8000/version`
+- API docs: `http://127.0.0.1:8000/docs`
+
+### 4. Frontend Setup
+```bash
+cd frontend
+npm install
+npm run dev
+```
+- Doctor Workspace: `http://localhost:5173/doctor`
+- Patient Summary: `http://localhost:5173/patient`
+
+### 5. Running Tests & Quality Checks
+```bash
+# Backend unit & API tests
+cd backend && .venv/bin/pytest
+
+# Backend live database & pgvector test (requires running postgres container)
+cd backend && RUN_DB_TESTS=1 .venv/bin/pytest tests/integration/test_database.py
+
+# Frontend typecheck, lint, tests, and build
+cd frontend && npm run typecheck && npm run lint && npm run test && npm run build
+```
+
+### 6. Database Backup & Reset
+```bash
+# Backup database to SQL file
+docker exec chroniccare-postgres pg_dump -U chroniccare -d chroniccare > backup.sql
+
+# Reset database (drop and recreate volume, then re-run migrations)
+docker compose down -v
+docker compose up -d postgres --wait
+cd backend && .venv/bin/alembic upgrade head
 ```
