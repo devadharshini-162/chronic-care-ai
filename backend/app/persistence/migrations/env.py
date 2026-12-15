@@ -11,6 +11,7 @@ from app.persistence.models import guideline as _guideline  # noqa: F401
 from app.persistence.models import metadata as _metadata  # noqa: F401
 from app.persistence.models import patient as _patient  # noqa: F401
 from app.persistence.models import recommendation as _recommendation  # noqa: F401
+from app.persistence.models import retrieval as _retrieval  # noqa: F401
 
 config = context.config
 
