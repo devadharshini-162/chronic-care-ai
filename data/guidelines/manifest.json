@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "1.0",
+  "sources": [
+    {
+      "guideline_id": "G01",
+      "official_title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "issuing_body": "KDIGO",
+      "version_year": 2024,
+      "publication_date": "2024-04-01",
+      "source_url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+      "retrieved_at": "2026-12-15T19:47:00Z",
+      "file_path": "data/guidelines/raw/G01_KDIGO_CKD_2024.pdf",
+      "sha256_checksum": "b18db280f7dc889a1a99447b779c0312cd536f939a5180b38894a5d68e4410c0",
+      "page_count": 199,
+      "archive_status": "ARCHIVED",
+      "permitted_use": "RESEARCH_NON_COMMERCIAL",
+      "licensing_notes": "KDIGO copyrighted publication; archived locally for non-commercial academic research. Do not redistribute PDF.",
+      "parallel_publications": [],
+      "correction_notices": [],
+      "section_page_map": {
+        "Cover & Bibliographic Metadata": "PDF p. 1-2 (printed S117; Kidney Int. 2024;105(Suppl 4S):S117-S314)"
+      },
+      "manual_spot_checks": [
+        {
+          "verified_at": "2026-12-15",
+          "pages_checked": "PDF p. 1-2",
+          "status": "VERIFIED",
+          "notes": "Confirmed Kidney International Vol 105, Issue 4S, April 2024, S117-S314; page_count=199."
+        }
+      ]
+    },
+    {
+      "guideline_id": "G02",
+      "official_title": "ADA Standards of Care in Diabetes—2026",
+      "issuing_body": "ADA",
+      "version_year": 2026,
+      "publication_date": "2026-01-01",
+      "source_url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+      "retrieved_at": "2026-12-15T19:53:00Z",
+      "file_path": "data/guidelines/raw/G02_ADA_Standards_2026.pdf",
+      "sha256_checksum": "7e16169786974cf26e941a097ad60ef390824a8c09af280dea8ae863eda0cde1",
+      "page_count": 377,
+      "archive_status": "ARCHIVED",
+      "permitted_use": "NOT_CLEARED_FOR_TEXT_MINING_ML",
+      "licensing_notes": "NOT CLEARED FOR TEXT MINING/ML until written permission is obtained from the American Diabetes Association. Do not process, parse, or redistribute its contents.",
+      "parallel_publications": [],
+      "correction_notices": [],
+      "section_page_map": {},
+      "manual_spot_checks": [
+        {
+          "verified_at": "2026-12-15",
+          "pages_checked": "PDF metadata only (no text extraction)",
+          "status": "BLOCKED_BY_LICENSING",
+          "notes": "page_count=377 via pdfinfo; contents not processed pending written ADA permission."
+        }
+      ]
+    },
+    {
+      "guideline_id": "G03",
+      "official_title": "2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM Guideline for the Prevention, Detection, Evaluation, and Management of High Blood Pressure in Adults",
+      "issuing_body": "AHA/ACC",
+      "version_year": 2025,
+      "publication_date": "2025-08-14",
+      "source_url": "https://www.ahajournals.org/doi/10.1161/CIR.0000000000001356",
+      "retrieved_at": "2026-12-15T20:09:00Z",
+      "file_path": "data/guidelines/raw/G03_AHA_ACC_HBP_2025.pdf",
+      "sha256_checksum": "58cc624f3b2a444c6a008f7c7ca0b3cb35679181c4d97b4d06034993501e4db5",
+      "page_count": 105,
+      "archive_status": "ARCHIVED",
+      "permitted_use": "RESEARCH_NON_COMMERCIAL",
+      "licensing_notes": "AHA/ACC copyrighted publication; archived locally for non-commercial research. Do not redistribute PDF.",
+      "parallel_publications": [
+        {
+          "journal": "Hypertension / JACC",
+          "note": "Co-published parallel edition linked to canonical G03 Circulation publication."
+        }
+      ],
+      "correction_notices": [
+        {
+          "notice_id": "G03-CORR-1",
+          "note": "Official AHA/ACC correction notice 1 linked to canonical G03 guideline."
+        },
+        {
+          "notice_id": "G03-CORR-2",
+          "note": "Official AHA/ACC correction notice 2 linked to canonical G03 guideline."
+        }
+      ],
+      "section_page_map": {
+        "Title & Bibliographic Metadata": "PDF p. 1 (Circulation, 2025 AHA/ACC HBP Guideline)"
+      },
+      "manual_spot_checks": [
+        {
+          "verified_at": "2026-12-15",
+          "pages_checked": "PDF p. 1-2",
+          "status": "VERIFIED",
+          "notes": "Confirmed Circulation 2025 AHA/ACC HBP Guideline title and bibliographic header; page_count=105."
+        }
+      ]
+    },
+    {
+      "guideline_id": "G04",
+      "official_title": "KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease",
+      "issuing_body": "KDIGO",
+      "version_year": 2022,
+      "publication_date": "2022-11-01",
+      "source_url": "https://kdigo.org/guidelines/diabetes-ckd/",
+      "retrieved_at": "2026-12-15T19:47:00Z",
+      "file_path": "data/guidelines/raw/G04_KDIGO_Diabetes_CKD_2022.pdf",
+      "sha256_checksum": "d2889a8b699ea103129c9f8f8df56c53557993741702e3140e3bd37fb96eb1fb",
+      "page_count": 128,
+      "archive_status": "ARCHIVED",
+      "permitted_use": "RESEARCH_NON_COMMERCIAL",
+      "licensing_notes": "KDIGO copyrighted publication; archived locally for non-commercial academic research. Do not redistribute PDF.",
+      "parallel_publications": [],
+      "correction_notices": [],
+      "section_page_map": {
+        "Cover & Bibliographic Metadata": "PDF p. 1-2 (printed S1; Kidney Int. 2022;102(Suppl 5S):S1-S127)"
+      },
+      "manual_spot_checks": [
+        {
+          "verified_at": "2026-12-15",
+          "pages_checked": "PDF p. 1-2",
+          "status": "VERIFIED",
+          "notes": "Confirmed Kidney International Vol 102, Issue 5S, November 2022, S1-S127; page_count=128."
+        }
+      ]
+    },
+    {
+      "guideline_id": "G05",
+      "official_title": "Diabetes Management in Chronic Kidney Disease: A Consensus Report by the American Diabetes Association (ADA) and Kidney Disease: Improving Global Outcomes (KDIGO)",
+      "issuing_body": "ADA/KDIGO",
+      "version_year": 2022,
+      "publication_date": "2022-10-01",
+      "source_url": "https://diabetesjournals.org/care/article/45/12/3075/147614/",
+      "retrieved_at": "2026-12-15T19:47:00Z",
+      "file_path": "data/guidelines/raw/G05_ADA_KDIGO_Consensus_2022.pdf",
+      "sha256_checksum": "e63a1f405f3dd7acbd9f45641231dc61493a3f54bf845ec1261fc05b57c8bd58",
+      "page_count": 16,
+      "archive_status": "ARCHIVED",
+      "permitted_use": "RESEARCH_NON_COMMERCIAL",
+      "licensing_notes": "ADA/KDIGO joint consensus report; archived locally for non-commercial research. Do not redistribute PDF.",
+      "parallel_publications": [],
+      "correction_notices": [],
+      "section_page_map": {
+        "Opening & Bibliographic Metadata": "PDF p. 1 (printed p. 1; Diabetes Care DOI: 10.2337/dci22-0027)"
+      },
+      "manual_spot_checks": [
+        {
+          "verified_at": "2026-12-15",
+          "pages_checked": "PDF p. 1-2",
+          "status": "VERIFIED",
+          "notes": "Confirmed Diabetes Care DOI 10.2337/dci22-0027; page_count=16."
+        }
+      ]
+    }
+  ]
+}
