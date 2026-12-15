@@ -16,6 +16,7 @@ class PairRule(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     rule_id: str = Field(..., min_length=1, max_length=64)
+    rule_version: str = Field(default="1.0.0", min_length=1, max_length=32)
     interaction_class: str = Field(..., min_length=1, max_length=64)
     ro_a_id: str = Field(..., min_length=1, max_length=64)
     ro_b_id: str = Field(..., min_length=1, max_length=64)
@@ -45,6 +46,7 @@ class CoApplicabilityResult(BaseModel):
     assessed_as_of: datetime
     label: CoApplicabilityLabel
     rule_id: str | None = None
+    rule_version: str | None = None
     interaction_class: str | None = None
     rationale: str
     supporting_evidence: list[str] = Field(default_factory=list)
@@ -131,6 +133,7 @@ def evaluate_pair(
         assessed_as_of=eligibility.assessed_as_of,
         label=matched.outcome,
         rule_id=matched.rule_id,
+        rule_version=matched.rule_version,
         interaction_class=matched.interaction_class,
         rationale=matched.rationale,
         supporting_evidence=list(matched.supporting_evidence),

@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.routes.applicability import router as applicability_router
+from app.api.routes.co_applicability import router as co_applicability_router
 from app.api.routes.patients import router as patients_router
 from app.api.routes.system import router as system_router
 from app.core.config import get_settings
@@ -23,6 +24,7 @@ def create_app() -> FastAPI:
     app.include_router(system_router)
     app.include_router(patients_router, prefix=settings.api_prefix)
     app.include_router(applicability_router, prefix=settings.api_prefix)
+    app.include_router(co_applicability_router, prefix=settings.api_prefix)
     return app
 
 
