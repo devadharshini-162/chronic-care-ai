@@ -47,6 +47,7 @@ pnpm-debug.log*
 postgres_data/
 *.db
 *.sqlite3
+data/guidelines/raw/*.pdf
 
 # LibreOffice / Document Lock Files
 .~lock.*#
