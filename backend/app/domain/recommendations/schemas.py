@@ -92,6 +92,9 @@ class RecommendationObject(BaseModel):
     temporal_constraints: MappingProxyType[str, Any] | dict[str, Any] = Field(
         default_factory=dict
     )
+    missing_data_policy: MappingProxyType[str, str] | dict[str, str] = Field(
+        default_factory=dict
+    )
     exceptions: tuple[str, ...] = Field(default_factory=tuple)
 
     evidence_strength: str | None = Field(default=None, max_length=64)
@@ -112,6 +115,7 @@ class RecommendationObject(BaseModel):
         "predicate_logic",
         "units_thresholds",
         "temporal_constraints",
+        "missing_data_policy",
         "reviewer_provenance",
     )
     def _serialize_frozen_mappings(self, value: Any) -> Any:
@@ -126,11 +130,30 @@ class RecommendationObject(BaseModel):
         if self.is_ambiguous and not (self.ambiguity_notes and self.ambiguity_notes.strip()):
             raise ValueError("Ambiguous ROs must include ambiguity_notes.")
 
+        allowed_missing_reasons = {
+            "MISSING_VALUE",
+            "INSUFFICIENT_CONTEXT",
+            "STALE_VALUE",
+            "CONFLICTING_VALUES",
+            "AMBIGUOUS_UNIT",
+        }
+        declared_facts = {f.strip().lower() for f in self.required_facts}
+        for fact_key, reason in self.missing_data_policy.items():
+            if declared_facts and fact_key.strip().lower() not in declared_facts:
+                raise ValueError(
+                    f"missing_data_policy key '{fact_key}' is not declared in required_facts."
+                )
+            if reason not in allowed_missing_reasons:
+                raise ValueError(
+                    f"Invalid missing_data_policy reason '{reason}'; expected one of {sorted(allowed_missing_reasons)}."
+                )
+
         # Deep-freeze nested dicts/lists so instances are truly immutable
         for field_name in (
             "predicate_logic",
             "units_thresholds",
             "temporal_constraints",
+            "missing_data_policy",
             "reviewer_provenance",
         ):
             val = getattr(self, field_name)
@@ -166,6 +189,7 @@ def compute_ro_version_id(ro: RecommendationObject) -> str:
         "predicate_logic": _to_jsonable(ro.predicate_logic),
         "units_thresholds": _to_jsonable(ro.units_thresholds),
         "temporal_constraints": _to_jsonable(ro.temporal_constraints),
+        "missing_data_policy": _to_jsonable(ro.missing_data_policy),
         "exceptions": list(ro.exceptions),
         "evidence_strength": ro.evidence_strength,
         "recommendation_strength": ro.recommendation_strength,

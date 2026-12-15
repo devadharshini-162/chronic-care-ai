@@ -26,6 +26,8 @@ class SnapshotFact(BaseModel):
     original_unit: str | None = None
     observed_at: datetime | None = None
     recorded_at: datetime | None = None
+    valid_from: datetime | None = None
+    valid_to: datetime | None = None
     source: str | None = None
     provenance: str | None = None
     reason: str | None = None
@@ -138,6 +140,8 @@ def build_as_of_snapshot(
             original_unit=chosen_norm.original_unit,
             observed_at=chosen_obs.observed_at,
             recorded_at=chosen_obs.recorded_at,
+            valid_from=getattr(chosen_obs, "valid_from", None) or chosen_obs.observed_at,
+            valid_to=getattr(chosen_obs, "valid_to", None) or (chosen_obs.observed_at + max_age),
             source=chosen_obs.source,
             provenance=chosen_obs.provenance,
         )
