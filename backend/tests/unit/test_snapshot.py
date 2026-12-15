@@ -56,3 +56,26 @@ def test_snapshot_detects_stale_and_conflicting_values() -> None:
     assert snap.facts["egfr"].status == FactStatus.STALE_VALUE
     assert snap.facts["sbp"].status == FactStatus.CONFLICTING_VALUES
     assert snap.facts["sbp"].canonical_value is None
+    assert "hba1c" not in snap.facts  # missing fact is absent
+
+
+def test_snapshot_timezone_boundary_and_reproducibility() -> None:
+    pid = uuid.uuid4()
+    ist = timezone(timedelta(hours=5, minutes=30))
+    assessed_utc = datetime(2026, 12, 15, 12, 0, 0, tzinfo=timezone.utc)
+    exact_same_instant_ist = datetime(2026, 12, 15, 17, 30, 0, tzinfo=ist)
+    one_second_future_ist = datetime(2026, 12, 15, 17, 30, 1, tzinfo=ist)
+
+    obs = [
+        _make_obs(pid, "egfr", 60.0, "mL/min/1.73m2", exact_same_instant_ist),
+        _make_obs(pid, "hba1c", 7.1, "%", one_second_future_ist),
+    ]
+
+    snap1 = build_as_of_snapshot(pid, assessed_utc, obs)
+    snap2 = build_as_of_snapshot(pid, assessed_utc, obs)
+
+    assert snap1 == snap2
+    assert snap1.excluded_future_count == 1
+    assert "egfr" in snap1.facts
+    assert snap1.facts["egfr"].status == FactStatus.VALID
+    assert "hba1c" not in snap1.facts
