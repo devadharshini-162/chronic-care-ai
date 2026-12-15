@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: str = "INFO"
     api_prefix: str = "/api/v1"
+    database_url: str = "postgresql+psycopg://chroniccare:chroniccare@localhost:5433/chroniccare"
 
     model_config = SettingsConfigDict(
         env_prefix="CHRONICCARE_",

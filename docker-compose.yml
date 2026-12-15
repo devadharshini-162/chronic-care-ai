@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: chroniccare-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-chroniccare}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-chroniccare}
+      POSTGRES_DB: ${POSTGRES_DB:-chroniccare}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-chroniccare} -d ${POSTGRES_DB:-chroniccare}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_data:
