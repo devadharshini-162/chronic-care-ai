@@ -6,6 +6,7 @@ from sqlalchemy import engine_from_config, pool
 from app.core.config import get_settings
 from app.persistence.database import Base
 from app.persistence.models import applicability as _applicability  # noqa: F401
+from app.persistence.models import co_applicability as _co_applicability  # noqa: F401
 from app.persistence.models import guideline as _guideline  # noqa: F401
 from app.persistence.models import metadata as _metadata  # noqa: F401
 from app.persistence.models import patient as _patient  # noqa: F401
