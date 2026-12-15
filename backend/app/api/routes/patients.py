@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.core.exceptions import AppError
+from app.domain.facts.snapshot import PatientSnapshot, build_as_of_snapshot
 from app.domain.facts.units import normalize_observation
 from app.domain.patients.schemas import (
     AssessmentRead,
@@ -223,3 +224,37 @@ def list_patient_observations(
 
     stmt = stmt.order_by(PatientObservation.observed_at.desc())
     return list(db.scalars(stmt).all())
+
+
+@router.get(
+    "/patients/{patient_id}/assessments/{assessment_id}/snapshot",
+    response_model=PatientSnapshot,
+)
+def get_assessment_snapshot(
+    patient_id: uuid.UUID,
+    assessment_id: uuid.UUID,
+    max_age_days: int = Query(default=180, ge=1),
+    db: Session = Depends(get_db),
+) -> PatientSnapshot:
+    """Build an as-of fact snapshot for a patient assessment."""
+    _get_patient_or_404(db, patient_id)
+    assessment = db.get(Assessment, assessment_id)
+    if assessment is None or assessment.patient_id != patient_id:
+        raise AppError(
+            message=f"Assessment {assessment_id} not found for patient {patient_id}.",
+            status_code=status.HTTP_404_NOT_FOUND,
+            error_code="ASSESSMENT_NOT_FOUND",
+        )
+
+    observations = list(
+        db.scalars(
+            select(PatientObservation).where(PatientObservation.patient_id == patient_id)
+        ).all()
+    )
+    return build_as_of_snapshot(
+        patient_id=patient_id,
+        assessment_id=assessment.id,
+        assessed_as_of=assessment.assessed_as_of,
+        observations=observations,
+        max_age_days=max_age_days,
+    )
