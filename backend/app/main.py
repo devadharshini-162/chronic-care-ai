@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 
+from app.api.routes.patients import router as patients_router
 from app.api.routes.system import router as system_router
 from app.core.config import get_settings
 from app.core.exceptions import register_exception_handlers
@@ -19,6 +20,7 @@ def create_app() -> FastAPI:
 
     register_exception_handlers(app)
     app.include_router(system_router)
+    app.include_router(patients_router, prefix=settings.api_prefix)
     return app
 
 
