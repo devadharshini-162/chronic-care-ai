@@ -1,0 +1,1 @@
+{"root":["./src/main.tsx","./src/vite-env.d.ts","./src/api/client.ts","./src/app/App.tsx","./src/components/Layout.tsx","./src/features/doctor-dashboard/DoctorWorkspacePage.tsx","./src/features/patient-summary/PatientSummaryPage.tsx","./src/tests/app.test.tsx","./src/tests/client.test.ts","./src/tests/setup.ts","./src/types/system.ts"],"version":"5.7.3"}
