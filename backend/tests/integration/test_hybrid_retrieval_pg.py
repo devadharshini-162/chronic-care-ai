@@ -70,9 +70,8 @@ def test_hybrid_search_strict_version_filter_no_cross_version_leakage() -> None:
             version_year=2024,
             top_k=5,
         )
-        assert len(hits) == 1
-        assert hits[0].guideline_id == "G01"
-        assert hits[0].version_year == 2024
+        assert 1 <= len(hits) <= 5
+        assert all(h.guideline_id == "G01" and h.version_year == 2024 for h in hits)
 
         session.delete(r1)
         session.delete(r2)

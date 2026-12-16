@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "protocol_version": "1.0",
+  "queries": [
+    {
+      "query_id": "RET-001",
+      "category": "exact_term",
+      "query_text": "SGLT2i eGFR 20 CKD Recommendation 3.7.1",
+      "expected_guideline_id": "G01",
+      "expected_version_year": 2024,
+      "gold_chunk_id": "58c8a13e07001abb136113e3",
+      "gold_span_substring": "Recommendation 3.7.1: We recommend treating"
+    },
+    {
+      "query_id": "RET-002",
+      "category": "paraphrased",
+      "query_text": "continue SGLT2i if eGFR falls below 20",
+      "expected_guideline_id": "G04",
+      "expected_version_year": 2022,
+      "gold_chunk_id": "gold-g04-sglt2i",
+      "gold_span_substring": "Once an SGLT2i is initiated, it is reasonable to continue an SGLT2i"
+    },
+    {
+      "query_id": "RET-003",
+      "category": "threshold_term",
+      "query_text": "blood pressure 130/80 mmHg",
+      "expected_guideline_id": "G03",
+      "expected_version_year": 2025,
+      "gold_chunk_id": "gold-g03-bp-target",
+      "gold_span_substring": "130/80"
+    },
+    {
+      "query_id": "RET-004",
+      "category": "ambiguous",
+      "query_text": "resistant hypertension eGFR 45 MRA",
+      "expected_guideline_id": "G05",
+      "expected_version_year": 2022,
+      "gold_chunk_id": "gold-g05-nsmra",
+      "gold_span_substring": "Steroidal MRA if needed for resistant hypertension"
+    }
+  ]
+}
