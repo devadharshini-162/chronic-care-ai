@@ -20,4 +20,14 @@ describe("AppRoutes", () => {
     );
     expect(screen.getByRole("heading", { name: "Patient Summary" })).toBeInTheDocument();
   });
+
+  it("renders Demo Dashboard on /demo", () => {
+    render(
+      <MemoryRouter initialEntries={["/demo"]}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { name: "Demo Dashboard" })).toBeInTheDocument();
+    expect(screen.getAllByText("Synthetic Demo Data").length).toBeGreaterThanOrEqual(1);
+  });
 });
