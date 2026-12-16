@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@theme {
+  --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
+  --color-teal: #0f5c5c;
+  --color-teal-soft: #e6f2f2;
+  --color-lavender: #7c6f9f;
+  --color-lavender-soft: #f1eef7;
+  --color-coral: #d96b52;
+  --color-coral-soft: #fdf0ec;
+  --color-ink: #1e293b;
+  --color-muted: #64748b;
+}
