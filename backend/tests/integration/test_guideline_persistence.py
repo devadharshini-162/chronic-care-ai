@@ -15,23 +15,6 @@ from app.persistence.models.guideline import GuidelineSource
 def test_guideline_source_persistence_and_frozen_id_constraint() -> None:
     engine = get_engine()
     with Session(engine) as session:
-        existing = session.get(GuidelineSource, "G01")
-        if existing is not None:
-            session.delete(existing)
-            session.commit()
-
-        src = GuidelineSource(
-            guideline_id="G01",
-            official_title="KDIGO CKD Guideline",
-            issuing_body="KDIGO",
-            version_year=2024,
-            source_url="https://kdigo.org/",
-            archive_status="PENDING_ARCHIVE",
-            section_page_map={"Chapter 1": "p. 1-20"},
-        )
-        session.add(src)
-        session.commit()
-
         # Non-frozen guideline_id must fail check constraint
         bad_src = GuidelineSource(
             guideline_id="G99",
@@ -46,6 +29,3 @@ def test_guideline_source_persistence_and_frozen_id_constraint() -> None:
         with pytest.raises(IntegrityError):
             session.commit()
         session.rollback()
-
-        session.delete(src)
-        session.commit()

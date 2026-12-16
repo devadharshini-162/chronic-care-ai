@@ -1,3 +1,4 @@
+import re
 from collections import defaultdict
 
 from pydantic import BaseModel
@@ -57,7 +58,12 @@ def hybrid_search(
         base_filters.append(GuidelineChunkRecord.version_year == version_year)
 
     ts_vector = func.to_tsvector("english", GuidelineChunkRecord.normalized_text)
-    ts_query = func.websearch_to_tsquery("english", query_text)
+    tokens = re.findall(r"[a-zA-Z0-9]+", query_text)
+    if tokens:
+        or_query = " | ".join(tokens)
+        ts_query = func.to_tsquery("english", or_query)
+    else:
+        ts_query = func.websearch_to_tsquery("english", query_text)
     fts_stmt = (
         select(GuidelineChunkRecord.chunk_id)
         .where(*base_filters, ts_vector.op("@@")(ts_query))
